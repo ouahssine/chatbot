@@ -1,0 +1,17 @@
+<div class="upload-container">
+    <h2>Upload d'images</h2>
+    <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+
+    <div *ngIf="progress !== null" class="progress-bar">
+      <div class="progress" [style.width.%]="progress"></div>
+    </div>
+
+    <div class="image-preview" *ngIf="preview">
+      <h3>Aperçu :</h3>
+      <img [src]="preview" alt="Prévisualisation de l'image" />
+    </div>
+
+    <button *ngIf="selectedFile" (click)="uploadFile()" class="upload-button">
+      Télécharger
+    </button>
+  </div>

@@ -1,0 +1,25 @@
+<div class="chat-container">
+  <div class="chat-box">
+    <div *ngFor="let message of messages" class="message" [ngClass]="message.type">
+      <div class="message-content">{{ message.text }}</div>
+    </div>
+  </div>
+
+  <!-- Section des suggestions -->
+  <div class="suggestions" *ngIf="showSuggestions">
+    <span *ngFor="let suggestion of suggestions" (click)="selectSuggestion(suggestion)" class="suggestion">
+      {{ suggestion }}
+    </span>
+  </div>
+
+  <!-- Barre d'entrée -->
+  <div class="input-bar">
+    <input
+      type="text"
+      placeholder="Posez une question..."
+      [(ngModel)]="userInput"
+      (keydown.enter)="sendMessage()"
+    />
+    <button (click)="sendMessage()">Envoyer</button>
+  </div>
+</div>
